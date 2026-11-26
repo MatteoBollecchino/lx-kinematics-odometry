@@ -13,9 +13,10 @@ def delta_phi(ticks: int, prev_ticks: int, resolution: int) -> float:
         dphi: Rotation of the wheel in radians.
     """
 
-    # TODO: these are random values, you have to implement your own solution in here
-    dphi = np.random.random()
-    # ---
+    N_k = tick - prev_ticks
+    alpha = 2 * np.pi / resolution
+
+    dphi = N_k * alpha
     return dphi
 
 
@@ -48,9 +49,18 @@ def estimate_pose(
         theta_curr:              estimated heading
     """
 
-    # These are random values, replace with your own
-    x_curr = np.random.random()
-    y_curr = np.random.random()
-    theta_curr = np.random.random()
-    # ---
+    d_right = delta_phi_right * R
+    d_left = delta_phi_left * R
+
+    d_A = (d_right + d_left) / 2
+
+    delta_x = d_A * np.cos(theta_prev)
+    delta_y = d_A * np.sin(theta_prev)
+    delta_theta = (d_right - d_left) / baseline
+
+    x_curr = x_prev + delta_x
+    y_curr = y_prev + delta_y
+    theta_curr = theta_prev + delta_theta
+
+
     return x_curr, y_curr, theta_curr
